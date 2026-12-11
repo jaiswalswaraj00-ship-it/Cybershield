@@ -1,0 +1,109 @@
+/* ===== CyberShild global theme ===== */
+:root{
+  --bg:#060b12; --bg-alt:#08121b; --card:#0f1b27; --line:#1d3345;
+  --text:#e6f1f5; --muted:#8fa9b3;
+  --accent:#4fe3c1; --accent2:#2aa9ff;
+  --scam:#ff6b6b; --toxic:#ffb74d; --safe:#3ddc84;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;
+  background-image:radial-gradient(circle at 12% 0,#0e3340 0,transparent 45%),
+                   radial-gradient(circle at 92% 18%,#0d2a4a 0,transparent 40%);
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-block;padding:.8rem 1.6rem;border-radius:10px;border:1px solid transparent;
+  font-weight:700;font-size:1rem;cursor:pointer;transition:.25s}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04141a}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px #4fe3c133}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ===== Navbar ===== */
+.nav{position:sticky;top:0;z-index:50;background:#060b12d9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;gap:1rem}
+.logo{font-weight:800;font-size:1.25rem}
+.logo span{color:var(--accent)}
+.menu{display:flex;gap:1.6rem}
+.menu a{color:var(--muted);font-size:.95rem;transition:.2s;padding:.3rem 0;border-bottom:2px solid transparent}
+.menu a:hover,.menu a.active{color:var(--accent);border-bottom-color:var(--accent)}
+.nav-cta{padding:.55rem 1.2rem;font-size:.9rem}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);font-size:1.3rem;border-radius:8px;padding:.2rem .6rem;cursor:pointer}
+
+/* ===== Hero ===== */
+.hero{padding:80px 0 60px}
+.hero-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.pill{display:inline-block;padding:.3rem .9rem;border:1px solid var(--accent);color:var(--accent);border-radius:999px;font-size:.8rem;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.12;margin-bottom:1rem}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.08rem;margin-bottom:1.8rem;max-width:560px}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.stats{display:flex;gap:2.2rem;margin-top:2.6rem;flex-wrap:wrap}
+.stats b{display:block;font-size:1.7rem;color:var(--accent)}
+.stats span{color:var(--muted);font-size:.85rem}
+
+/* hero demo card */
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem;box-shadow:0 20px 60px #0008}
+.msg{padding:.9rem 1rem;border-radius:12px;font-size:.95rem}
+.msg-in{background:#14293a;border-top-left-radius:2px}
+.scan-line{height:2px;margin:1rem 0;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:scan 2.2s infinite}
+@keyframes scan{0%,100%{opacity:.2;transform:scaleX(.4)}50%{opacity:1;transform:scaleX(1)}}
+.result-mini{background:#0a1620;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.result-mini strong{margin-left:.6rem;font-size:1.2rem}
+.result-mini small{color:var(--muted)}
+.badge{display:inline-block;padding:.25rem .9rem;border-radius:999px;font-weight:800;letter-spacing:1px;font-size:.8rem}
+.b-scam{background:#4d1717;color:var(--scam);border:1px solid var(--scam)}
+.b-toxic{background:#4d3a14;color:var(--toxic);border:1px solid var(--toxic)}
+.b-safe{background:#12402a;color:var(--safe);border:1px solid var(--safe)}
+.gauge{height:10px;background:#0f2130;border-radius:99px;overflow:hidden;margin:.7rem 0}
+.gauge i{display:block;height:100%;background:var(--scam);border-radius:99px}
+
+/* ===== Sections ===== */
+.section{padding:70px 0}
+.section.alt{background:var(--bg-alt);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:.4rem;text-align:center}
+.sub{color:var(--muted);text-align:center;margin-bottom:2.4rem}
+.grid{display:grid;gap:1.3rem}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card h3{margin:.4rem 0 .3rem}
+.card p{color:var(--muted);font-size:.95rem}
+.step .num{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04141a;display:grid;place-items:center;font-weight:800;font-size:1.1rem}
+.feat .ic{font-size:2rem}
+
+/* ===== CTA ===== */
+.cta{text-align:center;padding:3rem 1.5rem;border-radius:20px;border:1px solid var(--accent);
+  background:linear-gradient(135deg,#0e3b43,#0b2233)}
+.cta p{color:var(--muted);margin:.4rem 0 1.5rem}
+
+/* ===== Footer ===== */
+.footer{border-top:1px solid var(--line);padding:40px 0 10px;background:var(--bg-alt)}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+.footer h4{margin-bottom:.6rem}
+.footer a{display:block;color:var(--muted);font-size:.93rem;margin:.2rem 0}
+.footer a:hover{color:var(--accent)}
+.footer p{color:var(--muted);font-size:.93rem}
+.copy{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 0 .8rem}
+
+/* ===== Reveal animation ===== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+
+/* ===== Responsive ===== */
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .menu{position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:#060b12;border-bottom:1px solid var(--line);display:none}
+  .menu.open{display:flex}
+  .menu a{padding:.9rem 20px;border-bottom:1px solid var(--line)}
+  .menu-btn{display:block}
+  .nav-cta{display:none}
+}
