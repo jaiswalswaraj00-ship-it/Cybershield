@@ -1,140 +1,575 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CyberShield is an AI-powered platform that detects scam and toxic messages, preserves tamper-proof evidence, and guides victims through the official reporting process.">
-  <title>CyberShild | AI-Powered Digital Safety</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberShield – Spot scams before they spot you</title>
+<style>
+:root{
+  --bg:#060a18; --bg2:#0c1330; --card:rgba(255,255,255,.05); --line:rgba(255,255,255,.12);
+  --text:#eef2ff; --muted:#9fb0d6; --cyan:#22d3ee; --violet:#8b5cf6; --pink:#f472b6;
+  --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+[hidden]{display:none!important}
+#bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,#16205a 0%,transparent 45%),radial-gradient(circle at 90% 30%,#2a1458 0%,transparent 40%),var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(6,10,24,.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
+.logo svg{width:30px;height:30px;color:var(--cyan)}
+.menu{display:flex;gap:4px;flex-wrap:wrap}
+.menu a{padding:8px 13px;border-radius:99px;color:var(--muted);font-weight:600;font-size:.95rem;transition:.2s}
+.menu a:hover{background:var(--card);color:var(--text)}
+
+/* buttons */
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 24px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .2s,filter .2s}
+.primary{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#050914;box-shadow:0 8px 30px rgba(34,211,238,.25)}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(139,92,246,.4)}
+.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+/* hero */
+.hero{padding:70px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:99px;font-size:.9rem;color:var(--cyan);font-weight:600;margin-bottom:18px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;margin-bottom:16px;letter-spacing:-.02em}
+.caret{display:inline-block;width:3px;height:.9em;background:var(--cyan);margin-left:4px;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sub{color:var(--muted);font-size:1.15rem;max-width:56ch}
+
+/* shield visual */
+.shield-box{position:relative;display:grid;place-items:center;min-height:340px}
+.shield-box svg.main{width:230px;height:230px;filter:drop-shadow(0 0 30px rgba(34,211,238,.45));animation:float 5s ease-in-out infinite}
+.ring{position:absolute;width:310px;height:310px;border-radius:50%;border:2px dashed rgba(34,211,238,.35);animation:spin 18s linear infinite}
+.ring.r2{width:260px;height:260px;border-color:rgba(139,92,246,.4);animation-direction:reverse;animation-duration:12s}
+.scan{position:absolute;left:50%;top:50%;width:230px;height:3px;margin-left:-115px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 18px var(--cyan);animation:scan 2.8s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes scan{0%,100%{transform:translateY(-80px);opacity:0}15%,85%{opacity:1}50%{transform:translateY(80px)}}
+.chip{position:absolute;background:rgba(12,19,48,.9);border:1px solid var(--line);padding:7px 12px;border-radius:12px;font-size:.82rem;font-weight:600;white-space:nowrap;animation:float 4s ease-in-out infinite}
+.chip.c1{top:14%;left:0;color:var(--red)}
+.chip.c2{top:44%;right:-4px;color:var(--amber);animation-delay:-1.3s}
+.chip.c3{bottom:12%;left:6%;color:var(--green);animation-delay:-2.4s}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-size:2rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* sections */
+section{padding:60px 0}
+.head{text-align:center;margin-bottom:30px}
+.head h2{font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.01em}
+.head p{color:var(--muted);margin-top:6px}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;backdrop-filter:blur(6px)}
+
+/* checker */
+.samples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sample{padding:8px 14px;font-size:.88rem;border-radius:99px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.sample:hover,.sample.on{color:var(--text);border-color:var(--cyan);background:rgba(34,211,238,.1)}
+textarea{width:100%;min-height:130px;resize:vertical;background:rgba(0,0,0,.35);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit}
+textarea:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(34,211,238,.2)}
+textarea::placeholder{color:#6678a6}
+.scanbar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:14px}
+.scanbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .9s ease}
+.scantxt{color:var(--cyan);font-size:.9rem;margin-top:6px}
+#result{margin-top:20px;display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start;padding:20px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--line);animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.gauge{position:relative;width:180px;height:180px;margin:0 auto}
+.gauge svg{transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:12;stroke-linecap:round}
+.gauge .trk{stroke:rgba(255,255,255,.08)}
+.gauge .val{stroke:var(--green);stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1.1s ease,stroke .3s}
+.gauge .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge .num b{font-size:2.6rem;line-height:1}
+.gauge .num span{font-size:.8rem;color:var(--muted)}
+.res-badge{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;font-size:.85rem;border:1px solid currentColor}
+.res-badge.low{color:var(--green)}.res-badge.medium{color:var(--amber)}.res-badge.high{color:var(--red)}
+#rTitle{font-size:1.4rem;margin:8px 0}
+.msgview{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.95rem;word-break:break-word;white-space:pre-wrap;margin:8px 0 12px}
+mark{background:rgba(239,68,68,.28);color:#ffd9d9;border-bottom:2px solid var(--red);border-radius:3px;padding:0 2px}
+#result h4{color:var(--cyan);font-size:.95rem;margin:12px 0 4px}
+#result ul{padding-left:20px;color:var(--muted);font-size:.95rem}
+#result li{margin-bottom:4px}
+
+/* game */
+.game{max-width:720px;margin:0 auto}
+.gtop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.95rem;margin-bottom:10px}
+.gprog{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.gprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .4s}
+.bubble{background:#0f1a44;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:18px;font-size:1.05rem;min-height:90px}
+.gans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.gans button{padding:15px;font-size:1rem}
+.gans .scam{background:rgba(239,68,68,.15);color:#ffb4ae;border:1px solid var(--red)}
+.gans .safe{background:rgba(34,197,94,.15);color:#a6f0c3;border:1px solid var(--green)}
+.gans button:hover:not(:disabled){transform:translateY(-2px)}
+.gans button:disabled{opacity:.5;cursor:default}
+.fb{margin-top:14px;padding:14px;border-radius:12px;font-size:.98rem}
+.fb.ok{background:rgba(34,197,94,.12);border:1px solid var(--green)}
+.fb.no{background:rgba(239,68,68,.12);border:1px solid var(--red)}
+.final{text-align:center;padding:10px}
+.final .big{font-size:3.2rem;font-weight:800}
+
+/* features + steps */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--cyan);background:rgba(34,211,238,.06)}
+.card .ic{font-size:2rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.95rem}
+.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#050914;font-weight:800;margin-bottom:10px}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan);font-size:1.3rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px}
+
+.cta{text-align:center;padding:50px 20px;border-radius:26px;background:linear-gradient(135deg,rgba(34,211,238,.15),rgba(139,92,246,.2));border:1px solid var(--line)}
+.cta .btns{justify-content:center}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0;color:var(--muted);font-size:.9rem;text-align:center}
+
+/* SOS */
+.sos{position:fixed;right:18px;bottom:18px;z-index:30}
+.sos>button{background:var(--red);color:#fff;border-radius:99px;padding:14px 20px;box-shadow:0 8px 30px rgba(239,68,68,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 8px 40px rgba(239,68,68,.85)}}
+.sos-panel{position:absolute;right:0;bottom:60px;width:250px;background:#0c1330;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.sos-panel a{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);padding:10px 12px;border-radius:10px;font-weight:600}
+.sos-panel a:hover{border-color:var(--cyan)}
+.sos-panel b{color:var(--cyan)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .shield-box{min-height:300px}
+  .grid4{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  #result{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .grid4{grid-template-columns:1fr}
+  .logo span{display:none}
+  .menu a{padding:7px 9px;font-size:.85rem}
+  .gans{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-  <!-- ===== NAVBAR ===== -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="index.html" class="logo">🛡️ Cyber<span>Shild</span></a>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <span>CyberShield</span>
+    </a>
+    <nav class="menu" aria-label="Main">
+      <a href="#check">Check</a>
+      <a href="#game">Play</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="help.html">Get help</a>
+    </nav>
+  </div>
+</header>
 
-      <nav id="menu" class="menu">
-        <a href="index.html" class="active">Home</a>
-        <a href="scan.html">Scan</a>
-        <a href="vault.html">Evidence Vault</a>
-        <a href="guide.html">Report Guide</a>
-        <a href="about.html">About</a>
-      </nav>
-
-      <a href="scan.html" class="btn btn-primary nav-cta">Get Started</a>
-      <button id="menuBtn" class="menu-btn" aria-label="Toggle menu">☰</button>
-    </div>
-  </header>
-
-  <!-- ===== HERO ===== -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-text reveal">
-        <span class="pill">🛡️ AI-Powered Digital Safety Platform</span>
-        <h1>Detect scams. Preserve evidence. <em>Report with confidence.</em></h1>
-        <p>CyberShild analyzes suspicious messages in seconds, secures tamper-proof evidence, and walks you through the official reporting process, so you are never left to face online threats alone.</p>
-        <div class="hero-btns">
-          <a href="scan.html" class="btn btn-primary">🔎 Analyze a Message</a>
-          <a href="guide.html" class="btn btn-ghost">View Reporting Guide</a>
-        </div>
-        <div class="stats">
-          <div><b data-count="3">0</b><span>Threat classifications</span></div>
-          <div><b>SHA-256</b><span>Evidence integrity</span></div>
-          <div><b data-count="1930">0</b><span>National cybercrime helpline</span></div>
-        </div>
-      </div>
-
-      <!-- live analysis preview -->
-      <div class="hero-card reveal">
-        <div class="chat">
-          <div class="msg msg-in">URGENT: Your bank account has been suspended. Share your OTP immediately to restore access.</div>
-          <div class="scan-line"></div>
-          <div class="result-mini">
-            <span class="badge b-scam">SCAM DETECTED</span>
-            <strong>92% risk</strong>
-            <div class="gauge"><i style="width:92%"></i></div>
-            <small>Indicators: OTP request, false urgency, account suspension claim</small>
-          </div>
-        </div>
+<main>
+<!-- HERO -->
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <span class="pill"><i></i> Scam + harassment protection</span>
+      <h1>Spot <span class="grad" id="typed"></span><span class="caret"></span><br>before they spot you.</h1>
+      <p class="sub">Paste any suspicious SMS, WhatsApp message or link. CyberShield scans it, shows the risky words, and tells you exactly what to do next.</p>
+      <div class="btns">
+        <a class="btn primary" href="#check">🔍 Check a message</a>
+        <a class="btn ghost" href="#game">🎮 Play Spot the Scam</a>
       </div>
     </div>
-  </section>
-
-  <!-- ===== HOW IT WORKS ===== -->
-  <section class="section" id="how">
-    <div class="container">
-      <h2 class="reveal">How CyberShild Works</h2>
-      <p class="sub reveal">From suspicion to action in three simple steps.</p>
-      <div class="grid g3">
-        <div class="card step reveal"><div class="num">1</div><h3>Submit</h3><p>Paste any suspicious SMS, WhatsApp message or email into the scanner.</p></div>
-        <div class="card step reveal"><div class="num">2</div><h3>Analyze</h3><p>Our detection engine returns a clear verdict, a risk score and the reasons behind it.</p></div>
-        <div class="card step reveal"><div class="num">3</div><h3>Respond</h3><p>Secure the evidence and follow guided steps to report the incident to the right authority.</p></div>
-      </div>
+    <div class="shield-box" aria-hidden="true">
+      <div class="ring"></div><div class="ring r2"></div>
+      <svg class="main" viewBox="0 0 24 24" fill="none" stroke="url(#g1)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+        <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z" fill="rgba(34,211,238,.08)"/><path d="M8.5 12l2.5 2.5 4.5-5"/>
+      </svg>
+      <div class="scan"></div>
+      <span class="chip c1">⚠ Fake KYC blocked</span>
+      <span class="chip c2">🔗 Link flagged</span>
+      <span class="chip c3">✔ Evidence saved</span>
     </div>
-  </section>
+  </div>
 
-  <!-- ===== WHAT WE DETECT ===== -->
-  <section class="section alt" id="detect">
-    <div class="container">
-      <h2 class="reveal">What We Detect</h2>
-      <p class="sub reveal">Every message receives one of three clear verdicts.</p>
-      <div class="grid g3">
-        <div class="card reveal"><span class="badge b-scam">SCAM</span><h3>Fraud &amp; Phishing</h3><p>Fake bank alerts, OTP requests, lottery claims and malicious links designed to steal money or personal data.</p></div>
-        <div class="card reveal"><span class="badge b-toxic">TOXIC</span><h3>Abuse &amp; Harassment</h3><p>Threats, insults and harmful language directed at you, flagged so you can document and report it.</p></div>
-        <div class="card reveal"><span class="badge b-safe">SAFE</span><h3>Legitimate Messages</h3><p>Normal conversations with no suspicious patterns, so you can respond without worry.</p></div>
-      </div>
+  <div class="stats rv">
+    <div class="stat"><b class="grad" data-count="0" id="statRules">0</b><span>Detection rules</span></div>
+    <div class="stat"><b class="grad" data-count="0">0</b><span>Bytes uploaded</span></div>
+    <div class="stat"><b class="grad" data-count="256">0</b><span>Bit evidence fingerprint</span></div>
+    <div class="stat"><b class="grad" data-count="3">0</b><span>Helplines one tap away</span></div>
+  </div>
+</div>
+
+<!-- CHECKER -->
+<section id="check"><div class="wrap">
+  <div class="head rv"><h2>Check a message <span class="grad">live</span></h2><p>Pick an example or paste your own.</p></div>
+  <div class="glass rv">
+    <div class="samples" id="samples"></div>
+    <label for="msg" style="display:none">Message</label>
+    <textarea id="msg" placeholder="Paste message or link here..."></textarea>
+    <div class="btns" style="margin-top:12px">
+      <button class="primary" id="analyzeBtn" type="button">⚡ Analyze</button>
+      <button class="ghost" id="clearBtn" type="button">Clear</button>
     </div>
-  </section>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:10px">Your message stays in your browser. Nothing is uploaded.</p>
 
-  <!-- ===== FEATURES ===== -->
-  <section class="section" id="features">
-    <div class="container">
-      <h2 class="reveal">Built for Your Protection</h2>
-      <p class="sub reveal">Everything you need to respond to online threats, in one place.</p>
-      <div class="grid g4">
-        <a href="scan.html" class="card feat reveal"><div class="ic">🔍</div><h3>Threat Detection</h3><p>Identifies scam and toxic content and explains every verdict with a transparent risk score.</p></a>
-        <a href="vault.html" class="card feat reveal"><div class="ic">🗄️</div><h3>Evidence Vault</h3><p>Stores evidence with cryptographic hashing and encryption, so its integrity can be proven.</p></a>
-        <a href="guide.html" class="card feat reveal"><div class="ic">📋</div><h3>Reporting Guide</h3><p>Clear, step-by-step instructions for reporting to banks, the cybercrime portal and online platforms.</p></a>
-        <a href="scan.html" class="card feat reveal"><div class="ic">🤖</div><h3>AI Explanations</h3><p>Plain-language insights that help you understand exactly why a message is risky.</p></a>
-      </div>
+    <div id="scanning" hidden>
+      <div class="scanbar"><i id="scanFill"></i></div>
+      <div class="scantxt" id="scanTxt">Scanning links...</div>
     </div>
-  </section>
 
-  <!-- ===== CTA ===== -->
-  <section class="section">
-    <div class="container">
-      <div class="cta reveal">
-        <h2>Received something suspicious?</h2>
-        <p>Check it before you click, reply or pay. It takes only a few seconds.</p>
-        <a href="scan.html" class="btn btn-primary">Analyze a Message →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <a href="index.html" class="logo">🛡️ Cyber<span>Shild</span></a>
-        <p>Making the internet safer, one message at a time.</p>
+    <div id="result" hidden aria-live="polite">
+      <div class="gauge">
+        <svg width="180" height="180" viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="54"/><circle class="val" id="gVal" cx="60" cy="60" r="54"/></svg>
+        <div class="num"><b id="gNum">0</b><span>risk score</span></div>
       </div>
       <div>
-        <h4>Platform</h4>
-        <a href="scan.html">Scan</a>
-        <a href="vault.html">Evidence Vault</a>
-        <a href="guide.html">Report Guide</a>
-        <a href="about.html">About</a>
-      </div>
-      <div>
-        <h4>Need Help?</h4>
-        <p>National Cybercrime Helpline: <b>1930</b></p>
-        <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>
+        <span class="res-badge" id="rType"></span>
+        <h3 id="rTitle"></h3>
+        <div class="msgview" id="rMsg"></div>
+        <h4>Why it was flagged</h4><ul id="rReasons"></ul>
+        <h4>What to do now</h4><ul id="rAdvice"></ul>
+        <div class="btns">
+          <button class="primary" id="saveBtn" type="button">🗂 Save as evidence</button>
+          <a class="btn ghost" href="help.html">Where to report</a>
+        </div>
       </div>
     </div>
-    <div class="container copy">© 2026 CyberShild. All rights reserved.</div>
-  </footer>
+  </div>
+</div></section>
 
-  <script src="js/main.js"></script>
+<!-- GAME -->
+<section id="game"><div class="wrap">
+  <div class="head rv"><h2>Spot the <span class="grad">Scam</span></h2><p>6 messages. Is it a scam or safe? Test yourself.</p></div>
+  <div class="glass game rv" id="gameBox">
+    <div class="gtop"><span id="gQ">Question 1 / 6</span><span id="gS">Score: 0</span></div>
+    <div class="gprog"><i id="gP"></i></div>
+    <div id="gBody">
+      <div class="bubble" id="gMsg"></div>
+      <div class="gans">
+        <button class="scam" id="bScam" type="button">🚫 Scam</button>
+        <button class="safe" id="bSafe" type="button">✅ Safe</button>
+      </div>
+      <div id="gFb"></div>
+      <div class="btns" style="justify-content:center"><button class="primary" id="gNext" type="button" hidden>Next →</button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- FEATURES -->
+<section><div class="wrap">
+  <div class="head rv"><h2>Everything in <span class="grad">one place</span></h2></div>
+  <div class="grid4">
+    <div class="card rv"><div class="ic">🔍</div><h3>Scam detection</h3><p>Phishing links, fake KYC, fake rewards and UPI fraud.</p></div>
+    <div class="card rv"><div class="ic">🛡️</div><h3>Harassment check</h3><p>Threats, blackmail, stalking signs and abuse.</p></div>
+    <div class="card rv"><div class="ic">🗂️</div><h3>Evidence locker</h3><p>Save proof with time and a SHA-256 fingerprint.</p></div>
+    <div class="card rv"><div class="ic">📞</div><h3>Reporting guide</h3><p>Helplines, cybercrime portal and in-app steps.</p></div>
+  </div>
+</div></section>
+
+<!-- STEPS -->
+<section><div class="wrap">
+  <div class="head rv"><h2>How it works</h2></div>
+  <div class="grid3">
+    <div class="card rv"><span class="num">1</span><h3>Paste</h3><p>Copy the suspicious message or link into the checker.</p></div>
+    <div class="card rv"><span class="num">2</span><h3>Analyze</h3><p>See the risk score, flagged words and clear next steps.</p></div>
+    <div class="card rv"><span class="num">3</span><h3>Save and report</h3><p>Store the evidence, then report through the right channel.</p></div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section><div class="wrap">
+  <div class="head rv"><h2>Questions</h2></div>
+  <div class="faq rv">
+    <details><summary>Is my message uploaded anywhere?</summary><p>No. In this version everything is checked inside your browser.</p></details>
+    <details><summary>I already paid a scammer. What now?</summary><p>Call 1930 immediately, inform your bank, then file a complaint on cybercrime.gov.in. Speed matters.</p></details>
+    <details><summary>Does a low score mean a message is safe?</summary><p>No. It only means no known warning signs were found. Always verify through the official app or website.</p></details>
+    <details><summary>Why save evidence before blocking?</summary><p>Blocking can hide the chat. Screenshots with time and sender are needed for any complaint.</p></details>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<section><div class="wrap">
+  <div class="cta rv">
+    <h2>Received something scary?</h2>
+    <p style="color:var(--muted);margin-top:6px">Save the proof first, then report it.</p>
+    <div class="btns"><a class="btn primary" href="evidence.html">Open evidence locker</a><a class="btn ghost" href="help.html">Get help now</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">CyberShield is a guidance tool, not a legal service. In danger? Call 112. Lost money? Call 1930.</div></footer>
+
+<!-- SOS -->
+<div class="sos">
+  <div class="sos-panel" id="sosPanel" hidden>
+    <a href="tel:112">Emergency <b>112</b></a>
+    <a href="tel:1930">Cyber fraud <b>1930</b></a>
+    <a href="tel:181">Women helpline <b>181</b></a>
+  </div>
+  <button type="button" id="sosBtn" aria-expanded="false">🚨 SOS</button>
+</div>
+
+<script>
+/* ============ RULES ============ */
+const RULES=[
+ {k:'scam',w:15,re:/(urgent|immediately|within \d+ ?(hours|hrs|minutes|mins)|last chance|expires? (today|soon)|abhi|turant)/i,why:'Creates false urgency'},
+ {k:'scam',w:25,re:/(kyc|pan (card )?(update|link)|aadhaar.*(update|link)|account.*(blocked|suspended|freeze|frozen))/i,why:'Fake KYC or "account blocked" warning'},
+ {k:'scam',w:25,re:/\b(otp|pin|cvv|password|passcode)\b/i,why:'Mentions OTP/PIN/password. Real banks never ask for these'},
+ {k:'scam',w:20,re:/(lottery|you have won|winner|congratulations|reward points|cashback|free gift|prize)/i,why:'Reward or prize you did not ask for'},
+ {k:'scam',w:15,re:/(collect request|send money|processing fee|registration fee|advance (fee|payment)|pay (rs|₹|inr))/i,why:'Asks for a payment or fee'},
+ {k:'scam',w:15,re:/(work from home|part[- ]time job|earn (rs|₹)? ?\d+|daily income|task.*commission)/i,why:'Job offer with unrealistic earnings'},
+ {k:'scam',w:20,re:/(bit\.ly|tinyurl|cutt\.ly|rb\.gy|is\.gd|shorturl)/i,why:'Shortened link hides the real website'},
+ {k:'scam',w:20,re:/https?:\/\/[^\s]+\.(xyz|top|click|loan|work|tk|ml|gq|cf|icu|buzz)\b/i,why:'Link uses a domain type common in scams'},
+ {k:'scam',w:25,re:/https?:\/\/\d{1,3}(\.\d{1,3}){3}/i,why:'Link uses a raw IP address'},
+ {k:'scam',w:10,re:/http:\/\//i,why:'Link is not secure (http)'},
+ {k:'scam',w:25,re:/\.apk\b/i,why:'Asks you to install an .apk file'},
+ {k:'scam',w:20,re:/(i am from|this is|calling from) (the )?(bank|sbi|hdfc|icici|police|cbi|customs|rbi|income tax|courier|fedex)/i,why:'Claims to be from a bank, police or courier'},
+ {k:'scam',w:30,re:/digital arrest/i,why:'"Digital arrest" is a known scam'},
+ {k:'harass',w:40,re:/(i will (kill|hurt|find|ruin|leak|expose)|kill you|dekh lena|jaan se|dhamki|nahi chhodunga)/i,why:'Contains a threat'},
+ {k:'harass',w:40,re:/(leak|viral|expose).{0,30}(photo|pic|video|chat)|(photo|pic|video).{0,30}(leak|viral|public)|nahi diya to/i,why:'Looks like blackmail'},
+ {k:'harass',w:25,re:/(send (me )?(nudes?|pics?|photos?)|nude|hot pic)/i,why:'Asks for private or sexual images'},
+ {k:'harass',w:30,re:/(i know where you (live|are)|following you|tera address|dekh raha hu)/i,why:'Suggests the sender is tracking you'},
+ {k:'harass',w:20,re:/\b(slut|bitch|whore|randi|harami|idiot)\b/i,why:'Abusive language'},
+ {k:'harass',w:25,re:/(fake (id|account|profile)|using your (photo|name|pic))/i,why:'Possible impersonation'}
+];
+const ADVICE={
+ scam:['Do not click the link, call the number or reply.','Never share OTP, PIN, CVV or passwords.','If you already paid or shared details, call 1930 and inform your bank.','Save a screenshot, then block and report the sender.'],
+ harass:['Do not reply. Save evidence first, then block.','Screenshot the sender and time, and keep it in the evidence locker.','Tell a trusted person: friend, family, college counsellor or ICC.','For serious threats call 112 or file a complaint on cybercrime.gov.in.'],
+ none:['No clear warning signs, but stay careful.','If it asks for money or personal details, verify through the official app or website.']
+};
+const LABEL={scam:'Possible scam',harass:'Possible harassment',none:'No clear warning signs'};
+const TITLE={high:'High risk. Do not engage.',medium:'Suspicious. Be careful.',low:'Looks low risk'};
+const COLOR={high:'#ef4444',medium:'#f59e0b',low:'#22c55e'};
+
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function analyze(text){
+  const t=(text||'').trim(); if(!t) return null;
+  let scam=0,harass=0; const reasons=[];
+  RULES.forEach(r=>{ if(r.re.test(t)){ r.k==='scam'?scam+=r.w:harass+=r.w; reasons.push(r.why); } });
+  const score=Math.min(100,scam+harass);
+  const type=score===0?'none':(harass>scam?'harass':'scam');
+  const level=score>=60?'high':score>=25?'medium':'low';
+  return {score,level,type,reasons,text:t};
+}
+function highlight(t){
+  const ranges=[];
+  RULES.forEach(r=>{
+    const re=new RegExp(r.re.source,'gi'); let m;
+    while((m=re.exec(t))){
+      if(!m[0].length){re.lastIndex++;continue;}
+      if(m[0].length<=80) ranges.push([m.index,m.index+m[0].length]);
+    }
+  });
+  ranges.sort((a,b)=>a[0]-b[0]);
+  const merged=[];
+  ranges.forEach(r=>{const l=merged[merged.length-1]; if(l&&r[0]<=l[1]) l[1]=Math.max(l[1],r[1]); else merged.push(r.slice());});
+  let out='',pos=0;
+  merged.forEach(r=>{out+=esc(t.slice(pos,r[0]))+'<mark>'+esc(t.slice(r[0],r[1]))+'</mark>'; pos=r[1];});
+  return out+esc(t.slice(pos));
+}
+
+/* ============ BACKGROUND ============ */
+(function(){
+  const cv=$('bg'),cx=cv.getContext('2d'); let W,H,pts=[];
+  function size(){
+    W=cv.width=innerWidth; H=cv.height=innerHeight;
+    pts=Array.from({length:Math.min(70,Math.floor(W/22))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
+  }
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    pts.forEach((p,i)=>{
+      if(!reduce){p.x+=p.vx;p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;}
+      cx.fillStyle='rgba(34,211,238,.55)'; cx.beginPath(); cx.arc(p.x,p.y,1.6,0,6.283); cx.fill();
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<120){cx.strokeStyle='rgba(139,92,246,'+(.25*(1-d/120))+')'; cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(q.x,q.y); cx.stroke();}
+      }
+    });
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener('resize',()=>{size(); if(reduce) draw();});
+  size(); draw();
+})();
+
+/* ============ TYPING HEADLINE ============ */
+(function(){
+  const words=['scams','phishing links','fake KYC','blackmail','fake rewards'];
+  const el=$('typed'); let w=0,c=0,del=false;
+  if(reduce){el.textContent=words[0];return;}
+  (function tick(){
+    const word=words[w];
+    el.textContent=word.slice(0,c);
+    if(!del&&c<word.length){c++;setTimeout(tick,90);}
+    else if(!del){del=true;setTimeout(tick,1300);}
+    else if(c>0){c--;setTimeout(tick,45);}
+    else{del=false;w=(w+1)%words.length;setTimeout(tick,250);}
+  })();
+})();
+
+/* ============ COUNTERS + REVEAL ============ */
+$('statRules').dataset.count=RULES.length;
+function countUp(el){
+  const target=+el.dataset.count; if(reduce||target===0){el.textContent=target;return;}
+  const t0=performance.now();
+  (function step(now){
+    const p=Math.min(1,(now-t0)/1200);
+    el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1) requestAnimationFrame(step);
+  })(t0);
+}
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    io.unobserve(e.target);
+  });
+},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ============ CHECKER ============ */
+const SAMPLES=[
+ {n:'Fake KYC',t:'Dear customer, your SBI account will be blocked today. Update KYC now: http://sbi-kyc-update.xyz/login and share the OTP to avoid suspension.'},
+ {n:'Prize scam',t:'Congratulations! You have won a lottery of Rs 25,00,000. Pay Rs 5000 processing fee to claim your prize: bit.ly/claim-now'},
+ {n:'Blackmail',t:'I have your private photos. Pay me or I will make them viral. Nahi diya to dekh lena.'},
+ {n:'Job scam',t:'Work from home! Earn Rs 5000 daily income by simple tasks. Pay registration fee Rs 499 to start today.'},
+ {n:'Normal message',t:'Hey, are we meeting at the library at 4 PM for the group project?'}
+];
+const sBox=$('samples');
+SAMPLES.forEach((s,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='sample'; b.textContent=s.n;
+  b.onclick=()=>{ $('msg').value=s.t; [...sBox.children].forEach(x=>x.classList.remove('on')); b.classList.add('on'); run(); };
+  sBox.appendChild(b);
+});
+let last=null,busy=false;
+const steps=['Scanning links...','Checking scam patterns...','Looking for threats...','Calculating risk...'];
+
+function run(){
+  const r=analyze($('msg').value);
+  if(!r){$('msg').focus();return;}
+  if(busy) return; busy=true;
+  $('result').hidden=true; $('scanning').hidden=false;
+  const fill=$('scanFill'); fill.style.width='0'; 
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{fill.style.width='100%';}));
+  let i=0; $('scanTxt').textContent=steps[0];
+  const iv=setInterval(()=>{ i=(i+1)%steps.length; $('scanTxt').textContent=steps[i]; },220);
+  setTimeout(()=>{ clearInterval(iv); $('scanning').hidden=true; show(r); busy=false; }, reduce?0:950);
+}
+function fillList(ul,items){ ul.innerHTML=''; items.forEach(x=>{const li=document.createElement('li'); li.textContent=x; ul.appendChild(li);}); }
+function show(r){
+  last=r;
+  $('result').hidden=false;
+  const b=$('rType'); b.textContent=LABEL[r.type]; b.className='res-badge '+r.level;
+  $('rTitle').textContent=TITLE[r.level];
+  $('rMsg').innerHTML=highlight(r.text);
+  fillList($('rReasons'),r.reasons.length?r.reasons:['No known scam or harassment patterns found.']);
+  fillList($('rAdvice'),ADVICE[r.type]);
+  const C=339.3, val=$('gVal');
+  val.style.stroke=COLOR[r.level];
+  val.style.strokeDashoffset=C;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ val.style.strokeDashoffset=C*(1-r.score/100); }));
+  const num=$('gNum'); const t0=performance.now();
+  (function step(now){
+    const p=reduce?1:Math.min(1,(now-t0)/1100);
+    num.textContent=Math.round(r.score*p);
+    if(p<1) requestAnimationFrame(step);
+  })(t0);
+  $('result').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+}
+$('analyzeBtn').onclick=run;
+$('clearBtn').onclick=()=>{ $('msg').value=''; $('result').hidden=true; $('scanning').hidden=true; [...sBox.children].forEach(x=>x.classList.remove('on')); $('msg').focus(); };
+$('saveBtn').onclick=()=>{
+  sessionStorage.setItem('cs_prefill',JSON.stringify({text:$('msg').value,note:last?LABEL[last.type]+', score '+last.score:''}));
+  location.href='evidence.html';
+};
+
+/* ============ GAME ============ */
+const QS=[
+ {t:'Your electricity will be disconnected tonight at 9:30 PM. Call 98XXXXXX45 immediately and pay your pending bill.',scam:true,why:'Classic electricity-bill scam: fake urgency plus a personal number. Check the bill on the official app.'},
+ {t:'Your OTP for login is 482913. Do not share it with anyone. – HDFC Bank',scam:false,why:'Safe if you just tried to log in yourself. The message warns you not to share the OTP.'},
+ {t:'KBC LOTTERY: You won Rs 25,00,000! Pay Rs 5,000 processing fee to claim your prize today.',scam:true,why:'You cannot win a lottery you never entered, and real prizes never ask for a fee.'},
+ {t:'Reminder: DBMS assignment is due Friday 5 PM. Submit it on the college portal.',scam:false,why:'No link, no payment, no pressure. A normal reminder.'},
+ {t:'I have your photos. Pay Rs 10,000 or I will make them viral.',scam:true,why:'This is blackmail. Do not pay. Save evidence, then report on cybercrime.gov.in.'},
+ {t:'Your parcel could not be delivered. Update address within 2 hours: http://amzn-track.top/x9',scam:true,why:'Fake delivery link: urgency plus a strange .top domain that is not Amazon.'}
+];
+let qi=0,score=0,answered=false;
+function loadQ(){
+  answered=false;
+  const q=QS[qi];
+  $('gQ').textContent='Question '+(qi+1)+' / '+QS.length;
+  $('gS').textContent='Score: '+score;
+  $('gP').style.width=(qi/QS.length*100)+'%';
+  $('gMsg').textContent=q.t;
+  $('gFb').innerHTML=''; $('gNext').hidden=true;
+  $('bScam').disabled=$('bSafe').disabled=false;
+}
+function answer(sayScam){
+  if(answered) return; answered=true;
+  const q=QS[qi], ok=sayScam===q.scam;
+  if(ok) score++;
+  $('gS').textContent='Score: '+score;
+  $('bScam').disabled=$('bSafe').disabled=true;
+  $('gFb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Correct! ':'Not quite. ')+'</b>'+esc(q.why)+'</div>';
+  $('gNext').textContent=qi===QS.length-1?'See result':'Next →';
+  $('gNext').hidden=false;
+}
+function finish(){
+  $('gP').style.width='100%';
+  const msg=score>=5?'You are scam-proof! Share this with friends.':score>=3?'Good, but stay alert. Try again to improve.':'Scammers could fool you. Play again and learn the signs.';
+  $('gBody').innerHTML='<div class="final"><div class="big grad">'+score+' / '+QS.length+'</div><p style="color:var(--muted);margin:8px 0 16px">'+msg+'</p><button class="primary" id="again" type="button">Play again</button></div>';
+  $('again').onclick=()=>{ location.hash='#game'; resetGame(); };
+}
+function resetGame(){
+  qi=0;score=0;
+  $('gBody').innerHTML='<div class="bubble" id="gMsg"></div><div class="gans"><button class="scam" id="bScam" type="button">🚫 Scam</button><button class="safe" id="bSafe" type="button">✅ Safe</button></div><div id="gFb"></div><div class="btns" style="justify-content:center"><button class="primary" id="gNext" type="button" hidden>Next →</button></div>';
+  wireGame(); loadQ();
+}
+function wireGame(){
+  $('bScam').onclick=()=>answer(true);
+  $('bSafe').onclick=()=>answer(false);
+  $('gNext').onclick=()=>{ if(qi===QS.length-1) finish(); else { qi++; loadQ(); } };
+}
+wireGame(); loadQ();
+
+/* ============ SOS ============ */
+$('sosBtn').onclick=()=>{
+  const p=$('sosPanel'); p.hidden=!p.hidden;
+  $('sosBtn').setAttribute('aria-expanded',String(!p.hidden));
+};
+document.addEventListener('click',e=>{ if(!e.target.closest('.sos')){ $('sosPanel').hidden=true; $('sosBtn').setAttribute('aria-expanded','false'); } });
+</script>
 </body>
 </html>
