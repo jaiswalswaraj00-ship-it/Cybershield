@@ -1,11 +1,10 @@
 import re, json
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import anthropic
 
 app = Flask(__name__)
 CORS(app)
-client = anthropic.Anthropic()  # key environment variable ANTHROPIC_API_KEY se leta hai
+  # key environment variable ANTHROPIC_API_KEY se leta hai
 
 MODEL = "claude-sonnet-5-5"
 
@@ -24,7 +23,13 @@ def analyze():
     if not text:
         return jsonify(error="empty message"), 400
     try:
-        msg = client.messages.create(
+    import anthropic
+    client = anthropic.Anthropic()
+
+    msg = client.messages.create(
+  
+
+    msg = client.messages.create(
             model=MODEL,
             max_tokens=400,
             system=SYSTEM,
